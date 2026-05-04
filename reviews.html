@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отзывы — BookWorld</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-icon icon-svg">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 14.5C8 11.462 10.462 9 13.5 9H29V50H13.5C10.462 50 8 52.462 8 55.5V14.5Z"></path>
+            <path d="M56 14.5C56 11.462 53.538 9 50.5 9H35V50H50.5C53.538 50 56 52.462 56 55.5V14.5Z"></path>
+            <path d="M29 13.5C25.8 11.4 21.7 10.3 17.4 10.3"></path>
+            <path d="M35 13.5C38.2 11.4 42.3 10.3 46.6 10.3"></path>
+            <path d="M32 9V55"></path>
+          </svg>
+        </span>
+
+        <span class="brand-text">
+          <span class="brand-title">BookWorld</span>
+          <span class="brand-subtitle">Книги на всех языках</span>
+        </span>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input type="text" id="reviews-search" placeholder="Поиск книг, авторов..." aria-label="Поиск книг" />
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-btn" href="reviews.html">Отзывы</a>
+        <a class="nav-btn" href="index.html#cart">
+          <span class="inline-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H7"></path>
+            </svg>
+          </span>
+          Корзина
+          <span id="cart-count" class="nav-counter">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="reviews-page">
+    <div class="reviews-back-wrap">
+      <a href="index.html" class="reviews-back-link">
+        <span class="reviews-back-icon">←</span>
+        Вернуться в каталог
+      </a>
+    </div>
+
+    <section class="reviews-summary-card">
+      <h1 class="reviews-page-title">Отзывы покупателей</h1>
+
+      <div class="reviews-summary-grid">
+        <div class="reviews-rating-box">
+          <div class="reviews-rating-number">4.7</div>
+
+          <div class="reviews-stars big-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+
+          <div class="reviews-rating-text">Средний рейтинг из 10 отзывов</div>
+        </div>
+
+        <div class="reviews-bars">
+          <div class="review-bar-row">
+            <div class="review-bar-label">★★★★★</div>
+            <div class="review-bar-track">
+              <div class="review-bar-fill" style="width: 72%;"></div>
+            </div>
+            <div class="review-bar-count">7</div>
+          </div>
+
+          <div class="review-bar-row">
+            <div class="review-bar-label">★★★★</div>
+            <div class="review-bar-track">
+              <div class="review-bar-fill" style="width: 34%;"></div>
+            </div>
+            <div class="review-bar-count">3</div>
+          </div>
+
+          <div class="review-bar-row">
+            <div class="review-bar-label">★★★</div>
+            <div class="review-bar-track">
+              <div class="review-bar-fill" style="width: 0%;"></div>
+            </div>
+            <div class="review-bar-count">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-list">
+      <article class="review-card">
+        <div class="review-card-top">
+          <div class="review-user">
+            <img
+              class="review-avatar"
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+              alt="Анна Петрова"
+            />
+            <div>
+              <div class="review-user-name">Анна Петрова</div>
+              <div class="review-date">15 марта 2026</div>
+              <div class="review-book-tag">Война и мир</div>
+            </div>
+          </div>
+
+          <div class="reviews-stars review-stars-small">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+
+        <p class="review-text">
+          Потрясающая книга! Доставка была быстрой, упаковка отличная. Очень довольна покупкой.
+          Толстой — это всегда глубоко и красиво.
+        </p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-card-top">
+          <div class="review-user">
+            <img
+              class="review-avatar"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+              alt="Игорь Смирнов"
+            />
+            <div>
+              <div class="review-user-name">Игорь Смирнов</div>
+              <div class="review-date">10 марта 2026</div>
+              <div class="review-book-tag">Мастер и Маргарита</div>
+            </div>
+          </div>
+
+          <div class="reviews-stars review-stars-small">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+
+        <p class="review-text">
+          Очень понравилось качество издания. Бумага плотная, шрифт удобный для чтения.
+          Сайт приятный, заказ оформил быстро.
+        </p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-card-top">
+          <div class="review-user">
+            <img
+              class="review-avatar"
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80"
+              alt="Мария Волкова"
+            />
+            <div>
+              <div class="review-user-name">Мария Волкова</div>
+              <div class="review-date">3 марта 2026</div>
+              <div class="review-book-tag">Don Quixote</div>
+            </div>
+          </div>
+
+          <div class="reviews-stars review-stars-small">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>☆</span>
+          </div>
+        </div>
+
+        <p class="review-text">
+          Книга пришла вовремя, всё аккуратно. Хотелось бы чуть больше вариантов по испанской литературе,
+          но в целом магазин отличный.
+        </p>
+      </article>
+    </section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

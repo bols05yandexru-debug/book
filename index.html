@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookWorld — Книги на всех языках</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 0 3 23z"></path>
+            <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 1 21 23z"></path>
+          </svg>
+        </span>
+
+        <div>
+          <div class="brand-title">BookWorld</div>
+          <div class="brand-subtitle">Книги на всех языках</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input type="text" id="search" placeholder="Поиск книг, авторов..." />
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-btn" href="reviews.html">Отзывы</a>
+        <button class="nav-btn" type="button" onclick="toggleCart()">
+          <span class="inline-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H7"></path>
+            </svg>
+          </span>
+          Корзина
+          <span id="cart-count" class="nav-counter">0</span>
+        </button>
+        <a class="nav-btn" href="auth.html" id="auth-link">Вход</a>
+        <button class="nav-btn hidden" type="button" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-slider">
+      <div class="slides">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80');">
+          <div class="overlay"></div>
+          <div class="slide-content">
+            <h2>Откройте мир литературы</h2>
+            <p>Тысячи книг на разных языках ждут вас</p>
+            <a href="#books-section" class="hero-btn">Смотреть каталог</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80');">
+          <div class="overlay"></div>
+          <div class="slide-content">
+            <h2>Скидки до 30%</h2>
+            <p>На избранные коллекции классической литературы</p>
+            <a href="#books-section" class="hero-btn">Акции</a>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80');">
+          <div class="overlay"></div>
+          <div class="slide-content">
+            <h2>Библиотека без границ</h2>
+            <p>English • Русский • Español • Deutsch • Français</p>
+            <a href="#books-section" class="hero-btn">Выбрать язык</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-arrow left" type="button" onclick="prevSlide()" aria-label="Предыдущий слайд">❮</button>
+      <button class="slider-arrow right" type="button" onclick="nextSlide()" aria-label="Следующий слайд">❯</button>
+
+      <div class="slider-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <h2>Добро пожаловать в BookWorld</h2>
+      <p>Огромная коллекция книг на разных языках мира. Найдите свою следующую любимую книгу!</p>
+    </section>
+
+    <section class="filters">
+      <div class="filter-box">
+        <div class="filter-group">
+          <h3 class="filter-title">
+            <span class="filter-icon icon-svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a15 15 0 0 1 0 18"></path>
+                <path d="M12 3a15 15 0 0 0 0 18"></path>
+              </svg>
+            </span>
+            Язык
+          </h3>
+
+          <div class="filter-buttons">
+            <button class="active" type="button" onclick="filterBooks('all', this)">Все</button>
+            <button type="button" onclick="filterBooks('English', this)">English</button>
+            <button type="button" onclick="filterBooks('Русский', this)">Русский</button>
+            <button type="button" onclick="filterBooks('Español', this)">Español</button>
+            <button type="button" onclick="filterBooks('Deutsch', this)">Deutsch</button>
+            <button type="button" onclick="filterBooks('Français', this)">Français</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">
+            <span class="filter-icon icon-svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82Z"></path>
+                <circle cx="7.5" cy="7.5" r="1.3"></circle>
+              </svg>
+            </span>
+            Категория
+          </h3>
+
+          <div class="filter-buttons">
+            <button class="active" type="button" onclick="filterCategory('all', this)">Все</button>
+            <button type="button" onclick="filterCategory('Классика', this)">Классика</button>
+            <button type="button" onclick="filterCategory('Фантастика', this)">Фантастика</button>
+            <button type="button" onclick="filterCategory('Наука', this)">Наука</button>
+            <button type="button" onclick="filterCategory('Бизнес', this)">Бизнес</button>
+            <button type="button" onclick="filterCategory('Детская', this)">Детская</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="catalog-title" id="books-section">Найдено книг: <span id="books-count">0</span></h3>
+
+    <section id="books"></section>
+
+    <section class="faq-section" id="faq">
+      <h2 class="section-title">
+        <span class="footer-head-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+        </span>
+        Часто задаваемые вопросы
+      </h2>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Как сделать заказ?</h3>
+          <p>Добавьте книги в корзину и нажмите «Оформить заказ». Мы доставим книги в течение 3–5 дней.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Есть ли бесплатная доставка?</h3>
+          <p>Да. Бесплатная доставка при заказе от 2000 ₽. Для остальных заказов — 200 ₽.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Можно ли вернуть книгу?</h3>
+          <p>Да, вы можете вернуть книгу в течение 14 дней с момента получения, если она в идеальном состоянии.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>Как связаться с поддержкой?</h3>
+          <p>Пишите на support@bookworld.ru или звоните +7 (495) 123-45-67 с 9:00 до 21:00.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h3 class="footer-title">
+          <span class="footer-head-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 8v5"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          О компании
+        </h3>
+
+        <div class="footer-logo">
+          <span class="footer-logo-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 0 3 23z"></path>
+              <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 1 21 23z"></path>
+            </svg>
+          </span>
+          <span>BookWorld</span>
+        </div>
+
+        <p>
+          Мы — крупнейший онлайн-магазин книг на разных языках.
+          С 2020 года помогаем людям находить и читать лучшие произведения мировой литературы.
+        </p>
+
+        <div class="footer-socials">
+          <a href="#" class="circle-icon icon-svg" aria-label="Социальная сеть">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9.5" cy="7" r="4"></circle>
+              <path d="M20 8v6"></path>
+              <path d="M23 11h-6"></path>
+            </svg>
+          </a>
+
+          <a href="#" class="circle-icon icon-svg" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+          </a>
+
+          <a href="#" class="circle-icon icon-svg" aria-label="Чат">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.2 0-2.35-.25-3.39-.69L3 21l1.8-5.6A8.5 8.5 0 1 1 21 11.5z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">
+          <span class="footer-head-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.8 19.8 0 0 1 2 3.09 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.25.97L7.09 9.91a16 16 0 0 0 7 7l2.19-1.75a1 1 0 0 1 .97-.25l4 1a1 1 0 0 1 .75 1z"></path>
+            </svg>
+          </span>
+          Контакты
+        </h3>
+
+        <div class="contact-item">
+          <span class="contact-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.8 19.8 0 0 1 2 3.09 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.25.97L7.09 9.91a16 16 0 0 0 7 7l2.19-1.75a1 1 0 0 1 .97-.25l4 1a1 1 0 0 1 .75 1z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>+7 (495) 123-45-67</strong>
+            <p>Пн-Вс: 9:00 - 21:00</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>support@bookworld.ru</strong>
+            <p>Ответим в течение 24 часов</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div>
+            <strong>Москва, ул. Книжная, 15</strong>
+            <p>Пункт самовывоза</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Быстрые ссылки</h3>
+        <ul class="footer-links">
+          <li><a href="#books-section">Каталог</a></li>
+          <li><a href="reviews.html">Отзывы</a></li>
+          <li><a href="#books-section">Акции</a></li>
+          <li><a href="#books-section">Новинки</a></li>
+          <li><a href="#books-section">Бестселлеры</a></li>
+          <li><a href="#faq">Доставка и оплата</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">
+          <span class="footer-head-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.2 0-2.35-.25-3.39-.69L3 21l1.8-5.6A8.5 8.5 0 1 1 21 11.5z"></path>
+            </svg>
+          </span>
+          Задать вопрос
+        </h3>
+
+        <p>Подпишитесь на рассылку и узнавайте первыми о новинках и специальных предложениях!</p>
+
+        <input type="email" class="footer-input" placeholder="Ваш email" aria-label="Email для подписки" />
+        <button class="footer-subscribe-btn" type="button">Подписаться</button>
+
+        <a href="#" class="footer-chat-link">
+          <span class="chat-link-icon icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.2 0-2.35-.25-3.39-.69L3 21l1.8-5.6A8.5 8.5 0 1 1 21 11.5z"></path>
+            </svg>
+          </span>
+          Написать нам в чат
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BookWorld. Все права защищены.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия использования</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cart" class="cart hidden">
+    <div class="cart-header">
+      <h3>
+        <span class="inline-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H7"></path>
+          </svg>
+        </span>
+        Корзина
+      </h3>
+      <button class="cart-close" type="button" onclick="toggleCart()" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Товаров:</span>
+        <strong id="cart-total-count">0</strong>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Итого:</span>
+        <strong><span id="total">0</span> ₽</strong>
+      </div>
+
+      <button class="checkout-btn" type="button">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <script src="js/common.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

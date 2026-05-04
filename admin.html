@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — BookWorld</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="admin-page">
+    <div class="admin-wrap">
+      <div class="admin-topbar">
+        <h1 class="admin-title">Админ-панель BookWorld</h1>
+        <button class="admin-logout" type="button" onclick="logoutAdmin()">Выйти</button>
+      </div>
+
+      <div class="admin-form">
+        <h2>Добавить / редактировать книгу</h2>
+
+        <input type="hidden" id="book-id" />
+        <input type="text" id="title" placeholder="Название книги" />
+        <input type="text" id="author" placeholder="Автор" />
+        <input type="number" id="price" min="1" step="1" placeholder="Цена" />
+        <input type="text" id="language" list="languages" placeholder="Язык (например: English)" />
+        <input type="text" id="category" list="categories" placeholder="Категория (например: Классика)" />
+        <input type="text" id="image" placeholder="Ссылка на картинку" />
+        <textarea id="description" placeholder="Описание"></textarea>
+
+        <datalist id="languages">
+          <option value="English"></option>
+          <option value="Русский"></option>
+          <option value="Español"></option>
+          <option value="Deutsch"></option>
+          <option value="Français"></option>
+        </datalist>
+
+        <datalist id="categories">
+          <option value="Классика"></option>
+          <option value="Фантастика"></option>
+          <option value="Наука"></option>
+          <option value="Бизнес"></option>
+          <option value="Детская"></option>
+        </datalist>
+
+        <div class="admin-form-actions">
+          <button class="admin-save" type="button" onclick="saveBook()">Сохранить книгу</button>
+          <button class="admin-clear" type="button" onclick="clearForm()">Очистить</button>
+        </div>
+      </div>
+
+      <div class="admin-list">
+        <h2>Список книг</h2>
+        <div id="admin-books" class="admin-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход и регистрация — BookWorld</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-icon icon-svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 0 3 23z"></path>
+            <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5A2.5 2.5 0 0 1 21 23z"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">BookWorld</div>
+          <div class="brand-subtitle">Книги на всех языках</div>
+        </div>
+      </a>
+
+      <div></div>
+
+      <div class="nav-actions">
+        <a class="nav-btn" href="index.html">На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="auth-page">
+    <div class="auth-box">
+      <h2>Регистрация</h2>
+      <input type="text" id="reg-name" placeholder="Имя" />
+      <input type="email" id="reg-email" placeholder="Email" />
+      <input type="password" id="reg-password" placeholder="Пароль" />
+      <button type="button" onclick="registerUser()">Зарегистрироваться</button>
+    </div>
+
+    <div class="auth-box">
+      <h2>Вход</h2>
+      <input type="email" id="login-email" placeholder="Email" />
+      <input type="password" id="login-password" placeholder="Пароль" />
+      <button type="button" onclick="loginUser()">Войти</button>
+    </div>
+  </section>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
